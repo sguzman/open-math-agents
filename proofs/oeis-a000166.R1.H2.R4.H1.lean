@@ -13,6 +13,9 @@ Only the definition of the derangement numbers and the signed period from reduct
 `R1` are used.
 -/
 
+-- Shorter-proof candidate; original merged proof and credit are retained.
+-- Baseline blob ca127bb85dbf68bbd889b48797c016a1c6391e7d.
+
 namespace Rivet
 
 open NumberTheorySymbols
@@ -20,13 +23,8 @@ open NumberTheorySymbols
 /-- The Jacobi symbol of a square is `0` or `1`, never `-1`. -/
 theorem jacobi_sq_ne_neg_one (x : ℤ) (d : ℕ) : jacobiSym (x ^ 2) d ≠ -1 := by
   rw [sq, jacobiSym.mul_left]
-  rcases eq_or_ne d 0 with rfl | hd0
-  · simp
-  · rcases eq_or_ne (x.gcd (d : ℤ)) 1 with hg | hg
-    · rcases jacobiSym.eq_one_or_neg_one hg with h | h <;> rw [h] <;> decide
-    · have hz : jacobiSym x d = 0 := jacobiSym.eq_zero_iff.mpr ⟨hd0, hg⟩
-      rw [hz]
-      decide
+  intro h
+  nlinarith [sq_nonneg (jacobiSym x d)]
 
 /-- `-D r` is a square modulo every divisor of `n - r`. -/
 theorem rivet {n a r d : ℕ} (hn : 10000 < n) (he : Even n) (hr : Odd r) (hrn : 2 * r < n)
